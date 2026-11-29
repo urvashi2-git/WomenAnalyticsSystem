@@ -127,7 +127,7 @@ By transforming safety-related reports into structured insights, the platform ai
 Developed by a team of three members as a college minor project.
 
 - Team Member 1 – Urvashi Malviya
-- Team Member 2 – Shivnandini Takhtani
+- Team Member 2 – Shivnandni Takhtani
 - Team Member 3 – Tanisha Tiwari
 
 ## 🚀 Future Enhancements
