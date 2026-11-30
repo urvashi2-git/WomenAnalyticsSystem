@@ -1,0 +1,24 @@
+{
+  "type": "doughnut",
+  "labels": [
+    "Assault on Women to Outrage Modesty",
+    "Rape",
+    "Murder of Women (incl. Girls)",
+    "Insult to Modesty of Women",
+    "Gang Rape",
+    "Acid Attack"
+  ],
+  "datasets": [
+    {
+      "label": "Total cases",
+      "data": [
+        351948,
+        125088,
+        33840,
+        28778,
+        7921,
+        488
+      ]
+    }
+  ]
+}

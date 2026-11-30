@@ -1,0 +1,65 @@
+{
+  "type": "bar-stacked",
+  "labels": [
+    2018,
+    2019,
+    2020,
+    2021
+  ],
+  "datasets": [
+    {
+      "label": "Acid Attack",
+      "data": [
+        131,
+        150,
+        105,
+        102
+      ]
+    },
+    {
+      "label": "Assault on Women to Outrage Modesty",
+      "data": [
+        89097,
+        88259,
+        85392,
+        89200
+      ]
+    },
+    {
+      "label": "Gang Rape",
+      "data": [
+        1826,
+        1962,
+        1933,
+        2200
+      ]
+    },
+    {
+      "label": "Insult to Modesty of Women",
+      "data": [
+        6988,
+        6937,
+        7065,
+        7788
+      ]
+    },
+    {
+      "label": "Murder of Women (incl. Girls)",
+      "data": [
+        8738,
+        8675,
+        8022,
+        8405
+      ]
+    },
+    {
+      "label": "Rape",
+      "data": [
+        33356,
+        32032,
+        28049,
+        31651
+      ]
+    }
+  ]
+}

@@ -1,0 +1,335 @@
+{
+  "type": "line",
+  "labels": [
+    2018,
+    2019,
+    2020,
+    2021
+  ],
+  "datasets": [
+    {
+      "label": "Andaman and Nicobar Islands",
+      "data": [
+        78,
+        50,
+        21,
+        58
+      ]
+    },
+    {
+      "label": "Andhra Pradesh",
+      "data": [
+        7577,
+        7789,
+        8651,
+        9010
+      ]
+    },
+    {
+      "label": "Arunachal Pradesh",
+      "data": [
+        195,
+        171,
+        149,
+        182
+      ]
+    },
+    {
+      "label": "Assam",
+      "data": [
+        6326,
+        7090,
+        6602,
+        6739
+      ]
+    },
+    {
+      "label": "Bihar",
+      "data": [
+        1519,
+        1703,
+        2005,
+        1831
+      ]
+    },
+    {
+      "label": "Chandigarh",
+      "data": [
+        194,
+        203,
+        116,
+        125
+      ]
+    },
+    {
+      "label": "Chhattisgarh",
+      "data": [
+        4508,
+        2957,
+        3320,
+        2995
+      ]
+    },
+    {
+      "label": "Dadra and Nagar Haveli and Daman and Diu",
+      "data": [
+        25,
+        21,
+        17,
+        16
+      ]
+    },
+    {
+      "label": "Delhi",
+      "data": [
+        4638,
+        4254,
+        3382,
+        3917
+      ]
+    },
+    {
+      "label": "Goa",
+      "data": [
+        223,
+        238,
+        171,
+        178
+      ]
+    },
+    {
+      "label": "Gujarat",
+      "data": [
+        2086,
+        1874,
+        1631,
+        1539
+      ]
+    },
+    {
+      "label": "Haryana",
+      "data": [
+        4541,
+        4644,
+        4300,
+        5331
+      ]
+    },
+    {
+      "label": "Himachal Pradesh",
+      "data": [
+        972,
+        958,
+        993,
+        970
+      ]
+    },
+    {
+      "label": "Jammu and Kashmir",
+      "data": [
+        1971,
+        1698,
+        2049,
+        2204
+      ]
+    },
+    {
+      "label": "Jharkhand",
+      "data": [
+        3108,
+        3527,
+        3085,
+        3204
+      ]
+    },
+    {
+      "label": "Karnataka",
+      "data": [
+        6308,
+        6016,
+        5790,
+        6179
+      ]
+    },
+    {
+      "label": "Kerala",
+      "data": [
+        7064,
+        7093,
+        5067,
+        5473
+      ]
+    },
+    {
+      "label": "Ladakh",
+      "data": [
+        0,
+        0,
+        6,
+        9
+      ]
+    },
+    {
+      "label": "Lakshadweep",
+      "data": [
+        4,
+        13,
+        7,
+        3
+      ]
+    },
+    {
+      "label": "Madhya Pradesh",
+      "data": [
+        15284,
+        8994,
+        8741,
+        9733
+      ]
+    },
+    {
+      "label": "Maharashtra",
+      "data": [
+        14793,
+        14567,
+        13621,
+        14779
+      ]
+    },
+    {
+      "label": "Manipur",
+      "data": [
+        124,
+        116,
+        111,
+        140
+      ]
+    },
+    {
+      "label": "Meghalaya",
+      "data": [
+        207,
+        231,
+        185,
+        207
+      ]
+    },
+    {
+      "label": "Mizoram",
+      "data": [
+        128,
+        82,
+        72,
+        68
+      ]
+    },
+    {
+      "label": "Nagaland",
+      "data": [
+        40,
+        28,
+        24,
+        24
+      ]
+    },
+    {
+      "label": "Odisha",
+      "data": [
+        12041,
+        13885,
+        15050,
+        17761
+      ]
+    },
+    {
+      "label": "Puducherry",
+      "data": [
+        69,
+        33,
+        33,
+        41
+      ]
+    },
+    {
+      "label": "Punjab",
+      "data": [
+        2026,
+        2219,
+        1479,
+        1380
+      ]
+    },
+    {
+      "label": "Rajasthan",
+      "data": [
+        10484,
+        16133,
+        15333,
+        17021
+      ]
+    },
+    {
+      "label": "Sikkim",
+      "data": [
+        49,
+        38,
+        34,
+        29
+      ]
+    },
+    {
+      "label": "Tamil Nadu",
+      "data": [
+        1635,
+        1680,
+        1747,
+        1988
+      ]
+    },
+    {
+      "label": "Telangana",
+      "data": [
+        6308,
+        6042,
+        6510,
+        6246
+      ]
+    },
+    {
+      "label": "Tripura",
+      "data": [
+        323,
+        309,
+        257,
+        205
+      ]
+    },
+    {
+      "label": "Uttar Pradesh",
+      "data": [
+        18274,
+        16480,
+        13900,
+        13524
+      ]
+    },
+    {
+      "label": "Uttarakhand",
+      "data": [
+        1169,
+        1080,
+        1036,
+        1256
+      ]
+    },
+    {
+      "label": "West Bengal",
+      "data": [
+        5845,
+        5799,
+        5071,
+        4981
+      ]
+    }
+  ]
+}

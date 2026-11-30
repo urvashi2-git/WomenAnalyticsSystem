@@ -1,0 +1,32 @@
+{
+  "type": "bar",
+  "labels": [
+    "Uttar Pradesh",
+    "Rajasthan",
+    "Odisha",
+    "Maharashtra",
+    "Madhya Pradesh",
+    "Andhra Pradesh",
+    "Assam",
+    "Telangana",
+    "Kerala",
+    "Karnataka"
+  ],
+  "datasets": [
+    {
+      "label": "Total cases",
+      "data": [
+        62178,
+        58971,
+        58737,
+        57760,
+        42752,
+        33027,
+        26757,
+        25106,
+        24697,
+        24293
+      ]
+    }
+  ]
+}
