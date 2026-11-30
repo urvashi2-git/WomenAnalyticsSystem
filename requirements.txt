@@ -1,0 +1,6 @@
+pandas>=2.0
+python-dotenv>=1.0
+# Only needed for db_connection.py and export_chart_data.py --source mysql:
+SQLAlchemy>=2.0
+PyMySQL>=1.1
+cryptography>=41.0
