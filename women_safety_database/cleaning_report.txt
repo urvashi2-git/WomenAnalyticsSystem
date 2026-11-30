@@ -1,0 +1,14 @@
+Loaded raw file: ncrb_crimes_against_women_2018_2021_raw.csv  (144 rows, 8 columns)
+Standardised state names: ['A & N Island', 'Chhattisgrah', 'Dadra & Nagar Haveli and Daman & Diu', 'Jammu & Kashmir']
+Duplicate state-year rows removed: 0
+  OCR/typo fixed: Telangana 2020 [Murder of Women incl. Girls] '26l' -> 261
+Typo/OCR digit corrections: 1
+Missing values ('-' = not reported separately) dropped: 12 (Ladakh 2018-2019, reported inside Jammu & Kashmir)
+Validation: 24 year x category sums compared with official All-India totals; exact matches: 19, differences: 5
+  difference -4  2018  Insult to Modesty (Sec 509 IPC)  (source-internal inconsistency; values kept as printed)
+  difference +200  2018  Murder of Women incl. Girls  (source-internal inconsistency; values kept as printed)
+  difference +20  2020  Murder of Women incl. Girls  (source-internal inconsistency; values kept as printed)
+  difference +3  2020  Rape (Sec 376 IPC)  (source-internal inconsistency; values kept as printed)
+  difference -26  2021  Rape (Sec 376 IPC)  (source-internal inconsistency; values kept as printed)
+Wrote crime_data.csv: 852 rows, 36 states/UTs, 6 categories, years 2018-2021
+Wrote insert_data.sql
