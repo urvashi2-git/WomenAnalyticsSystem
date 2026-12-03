@@ -1157,3 +1157,15 @@ header nav a:last-child {
     background-color: #421323;
     color: #FFFAF7;
 }
+
+/* Dashboard chart improvements */
+
+.chart-card {
+    min-height: 430px;
+    padding: 25px;
+}
+
+.chart-card canvas {
+    width: 100% !important;
+    height: 340px !important;
+}

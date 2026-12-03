@@ -1,4 +1,4 @@
-
+﻿
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
@@ -18,7 +18,8 @@
         <a th:href="@{/reports}">Reports</a>
         <a th:href="@{/submit-report}">Public Portal</a>
     </nav>
-    <span class="admin-profile">Demo Administrator</span>
+
+    <span class="admin-profile">Administrator</span>
 </header>
 
 <main class="admin-container">
@@ -29,37 +30,37 @@
             <h1>Admin Dashboard</h1>
             <p>Monitor reports, departments and platform activity.</p>
         </div>
-        <span class="admin-demo-tag">DEMO MODE</span>
+
     </section>
 
     <div class="admin-notice">
-        This is a demonstration dashboard. All displayed records are fictional.
-    </div>
+    Monitor submitted reports and track women's safety concerns.
+</div>
 
     <!-- Overview cards -->
     <section class="admin-stats">
 
         <div class="admin-stat-card">
             <p>Total Reports</p>
-            <h2>125</h2>
+            <h2 id="totalReports">0</h2>
             <span>All submitted reports</span>
         </div>
 
         <div class="admin-stat-card">
             <p>Pending Reports</p>
-            <h2>38</h2>
+            <h2 id="pendingReports">0</h2>
             <span>Awaiting review</span>
         </div>
 
         <div class="admin-stat-card">
             <p>Under Review</p>
-            <h2>52</h2>
+            <h2 id="reviewingReports">0</h2>
             <span>Currently being reviewed</span>
         </div>
 
         <div class="admin-stat-card">
             <p>Resolved Reports</p>
-            <h2>35</h2>
+            <h2 id="resolvedReports">0</h2>
             <span>Marked as resolved</span>
         </div>
 
@@ -73,8 +74,13 @@
                 <h2>Recent Reports</h2>
                 <p>Monitor and manage submitted safety reports.</p>
             </div>
-            <a th:href="@{/reports}" class="admin-link">View Reports</a>
+
+            <button type="button" class="admin-link" id="refreshReports">
+                Refresh Reports
+            </button>
         </div>
+
+        <p id="reportMessage" role="status"></p>
 
         <div class="admin-table-wrapper">
             <table class="admin-table">
@@ -89,41 +95,9 @@
                     </tr>
                 </thead>
 
-                <tbody>
+                <tbody id="reportsTableBody">
                     <tr>
-                        <td>HA-1001</td>
-                        <td>Harassment</td>
-                        <td>Bhopal</td>
-                        <td>20 Nov 2026</td>
-                        <td><span class="status pending">Pending</span></td>
-                        <td><button class="admin-action" disabled>Review</button></td>
-                    </tr>
-
-                    <tr>
-                        <td>HA-1002</td>
-                        <td>Cyber Harassment</td>
-                        <td>Jabalpur</td>
-                        <td>19 Nov 2026</td>
-                        <td><span class="status reviewing">Under Review</span></td>
-                        <td><button class="admin-action" disabled>Review</button></td>
-                    </tr>
-
-                    <tr>
-                        <td>HA-1003</td>
-                        <td>Stalking</td>
-                        <td>Indore</td>
-                        <td>18 Nov 2026</td>
-                        <td><span class="status resolved">Resolved</span></td>
-                        <td><button class="admin-action" disabled>View</button></td>
-                    </tr>
-
-                    <tr>
-                        <td>HA-1004</td>
-                        <td>Assault</td>
-                        <td>Bhopal</td>
-                        <td>17 Nov 2026</td>
-                        <td><span class="status pending">Pending</span></td>
-                        <td><button class="admin-action" disabled>Review</button></td>
+                        <td colspan="6">Loading reports...</td>
                     </tr>
                 </tbody>
             </table>
@@ -203,6 +177,325 @@
     <p>Women's Safety Analytics and Crime Trend Visualization System</p>
     <small>College Demonstration Prototype</small>
 </footer>
+
+<script>
+    // const reportsTableBody = document.getElementById("reportsTableBody");
+    // const reportMessage = document.getElementById("reportMessage");
+
+    // // Safely display text received from the API.
+    // function escapeHtml(value) {
+    //     return String(value ?? "").replace(/[&<>"']/g, function(character) {
+    //         return {
+    //             "&": "&amp;",
+    //             "<": "&lt;",
+    //             ">": "&gt;",
+    //             '"': "&quot;",
+    //             "'": "&#39;"
+    //         }[character];
+    //     });
+    // }
+
+    // // Format a date returned by the backend (yyyy-MM-dd).
+    // function formatDate(dateValue) {
+    //     if (!dateValue) return "Not provided";
+
+    //     const parts = String(dateValue).split("-");
+    //     if (parts.length !== 3) return escapeHtml(dateValue);
+
+    //     return `${parts[2]}-${parts[1]}-${parts[0]}`;
+    // }
+
+    // function getStatusDetails(statusValue) {
+    //     const status = String(statusValue || "PENDING").toUpperCase();
+
+    //     if (status === "RESOLVED") {
+    //         return { label: "Resolved", cssClass: "resolved" };
+    //     }
+
+    //     if (status === "UNDER REVIEW" ||
+    //         status === "UNDER_REVIEW" ||
+    //         status === "REVIEWING") {
+    //         return { label: "Under Review", cssClass: "reviewing" };
+    //     }
+
+    //     return { label: "Pending", cssClass: "pending" };
+    // }
+
+    // async function loadReports() {
+    //     reportMessage.textContent = "Loading reports...";
+    //     reportsTableBody.innerHTML =
+    //         '<tr><td colspan="6">Loading reports...</td></tr>';
+
+    //     try {
+    //         const response = await fetch("/api/reports");
+
+    //         if (!response.ok) {
+    //             throw new Error("Could not load reports from the server.");
+    //         }
+
+    //         const reports = await response.json();
+
+    //         // Update overview statistics.
+    //         const pending = reports.filter(report =>
+    //             getStatusDetails(report.status).cssClass === "pending"
+    //         ).length;
+
+    //         const reviewing = reports.filter(report =>
+    //             getStatusDetails(report.status).cssClass === "reviewing"
+    //         ).length;
+
+    //         const resolved = reports.filter(report =>
+    //             getStatusDetails(report.status).cssClass === "resolved"
+    //         ).length;
+
+    //         document.getElementById("totalReports").textContent = reports.length;
+    //         document.getElementById("pendingReports").textContent = pending;
+    //         document.getElementById("reviewingReports").textContent = reviewing;
+    //         document.getElementById("resolvedReports").textContent = resolved;
+
+    //         // Show an empty state when no reports exist.
+    //         if (reports.length === 0) {
+    //             reportsTableBody.innerHTML =
+    //                 '<tr><td colspan="6">No reports have been submitted yet.</td></tr>';
+    //             reportMessage.textContent = "No reports found.";
+    //             return;
+    //         }
+
+    //         // Display newest reports first.
+    //         reports.sort((a, b) => Number(b.id) - Number(a.id));
+
+    //         reportsTableBody.innerHTML = reports.map(report => {
+    //             const status = getStatusDetails(report.status);
+    //             const location = [report.city, report.state]
+    //                 .filter(Boolean)
+    //                 .join(", ") || "Not provided";
+
+    //             return `
+    //                 <tr>
+    //                     <td>HA-${escapeHtml(report.id)}</td>
+    //                     <td>${escapeHtml(report.category || "Not provided")}</td>
+    //                     <td>${escapeHtml(location)}</td>
+    //                     <td>${formatDate(report.incidentDate)}</td>
+    //                     <td>
+    //                         <span class="status ${status.cssClass}">
+    //                             ${status.label}
+    //                         </span>
+    //                     </td>
+    //                     <td>
+    //                         <span>Received</span>
+    //                     </td>
+    //                 </tr>
+    //             `;
+    //         }).join("");
+
+    //         reportMessage.textContent = "Reports loaded successfully.";
+
+    //     } catch (error) {
+    //         reportsTableBody.innerHTML =
+    //             '<tr><td colspan="6">Unable to load reports. Please try again.</td></tr>';
+
+    //         reportMessage.textContent = error.message;
+    //     }
+    // }
+
+    // document.getElementById("refreshReports")
+    //     .addEventListener("click", loadReports);
+
+    // // Load reports when the admin page opens.
+    // loadReports();
+
+const reportsTableBody = document.getElementById("reportsTableBody");
+const reportMessage = document.getElementById("reportMessage");
+
+let allReports = [];
+
+function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[character]);
+}
+
+function formatDate(dateValue) {
+    if (!dateValue) return "Not provided";
+
+    const parts = String(dateValue).split("-");
+    if (parts.length !== 3) return escapeHtml(dateValue);
+
+    return `${parts[2]}-${parts[1]}-${parts[0]}`;
+}
+
+function getStatusDetails(statusValue) {
+    const status = String(statusValue || "PENDING").toUpperCase();
+
+    if (status === "RESOLVED") {
+        return { label: "Resolved", cssClass: "resolved" };
+    }
+
+    if (["UNDER REVIEW", "UNDER_REVIEW", "REVIEWING"].includes(status)) {
+        return { label: "Under Review", cssClass: "reviewing" };
+    }
+
+    return { label: "Pending", cssClass: "pending" };
+}
+
+async function loadReports() {
+    reportMessage.textContent = "Loading reports...";
+    reportsTableBody.innerHTML =
+        '<tr><td colspan="6">Loading reports...</td></tr>';
+
+    try {
+        const response = await fetch("/api/reports");
+
+        if (!response.ok) {
+            throw new Error("Could not load reports.");
+        }
+
+        allReports = await response.json();
+
+        const pending = allReports.filter(r =>
+            getStatusDetails(r.status).cssClass === "pending"
+        ).length;
+
+        const reviewing = allReports.filter(r =>
+            getStatusDetails(r.status).cssClass === "reviewing"
+        ).length;
+
+        const resolved = allReports.filter(r =>
+            getStatusDetails(r.status).cssClass === "resolved"
+        ).length;
+
+        document.getElementById("totalReports").textContent = allReports.length;
+        document.getElementById("pendingReports").textContent = pending;
+        document.getElementById("reviewingReports").textContent = reviewing;
+        document.getElementById("resolvedReports").textContent = resolved;
+
+        if (allReports.length === 0) {
+            reportsTableBody.innerHTML =
+                '<tr><td colspan="6">No reports submitted yet.</td></tr>';
+            reportMessage.textContent = "No reports found.";
+            return;
+        }
+
+        const sortedReports = [...allReports].sort(
+            (a, b) => Number(b.id) - Number(a.id)
+        );
+
+        reportsTableBody.innerHTML = sortedReports.map(report => {
+            const status = getStatusDetails(report.status);
+
+            const location = [report.city, report.state]
+                .filter(Boolean)
+                .join(", ") || "Not provided";
+
+            let actionButton = "";
+
+            if (status.cssClass === "pending") {
+                actionButton = `
+                    <button class="admin-action"
+                        data-action="update"
+                        data-id="${escapeHtml(report.id)}"
+                        data-new-status="UNDER REVIEW">
+                        Start Review
+                    </button>`;
+            } else if (status.cssClass === "reviewing") {
+                actionButton = `
+                    <button class="admin-action"
+                        data-action="update"
+                        data-id="${escapeHtml(report.id)}"
+                        data-new-status="RESOLVED">
+                        Resolve
+                    </button>`;
+            } else {
+                actionButton = `<button class="admin-action" disabled>
+                    Resolved
+                </button>`;
+            }
+
+            return `
+                <tr>
+                    <td>HA-${escapeHtml(report.id)}</td>
+                    <td>${escapeHtml(report.category || "Not provided")}</td>
+                    <td>${escapeHtml(location)}</td>
+                    <td>${formatDate(report.incidentDate)}</td>
+                    <td>
+                        <span class="status ${status.cssClass}">
+                            ${status.label}
+                        </span>
+                    </td>
+                    <td>${actionButton}</td>
+                </tr>
+            `;
+        }).join("");
+
+        reportMessage.textContent = "Reports loaded successfully.";
+
+    } catch (error) {
+        reportsTableBody.innerHTML =
+            '<tr><td colspan="6">Unable to load reports.</td></tr>';
+        reportMessage.textContent = error.message;
+    }
+}
+
+// Handle admin status updates.
+reportsTableBody.addEventListener("click", async function(event) {
+    const button = event.target.closest('button[data-action="update"]');
+
+    if (!button) return;
+
+    const reportId = button.dataset.id;
+    const newStatus = button.dataset.newStatus;
+
+    const report = allReports.find(r =>
+        String(r.id) === String(reportId)
+    );
+
+    if (!report) {
+        reportMessage.textContent = "Report not found.";
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Updating...";
+
+    try {
+        const response = await fetch(`/api/reports/${reportId}`, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                ...report,
+                status: newStatus
+            })
+        });
+
+        if (!response.ok) {
+            throw new Error("Could not update report status.");
+        }
+
+        reportMessage.textContent =
+            `Report status updated to ${newStatus}.`;
+
+        await loadReports();
+
+    } catch (error) {
+        reportMessage.textContent = error.message;
+        button.disabled = false;
+        button.textContent =
+            newStatus === "UNDER REVIEW" ? "Start Review" : "Resolve";
+    }
+});
+
+document.getElementById("refreshReports")
+    .addEventListener("click", loadReports);
+
+loadReports();
+
+</script>
 
 </body>
 </html>

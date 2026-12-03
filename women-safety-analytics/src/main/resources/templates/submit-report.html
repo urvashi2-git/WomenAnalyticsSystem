@@ -1,22 +1,18 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Report an Incident | HerAnalytics</title>
-
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 
 <body>
 
-    <!-- Navigation -->
     <header class="navbar">
         <div class="logo">HerAnalytics</div>
-
         <nav>
             <a th:href="@{/}">Home</a>
             <a th:href="@{/dashboard}">Dashboard</a>
@@ -27,12 +23,9 @@
 
     <main class="report-page">
 
-        <!-- Page Heading -->
         <section class="report-heading">
             <p class="section-label">YOUR VOICE MATTERS</p>
-
             <h1>Report a Safety Concern</h1>
-
             <p>
                 Share a safety concern with us.
                 Your report can help support awareness
@@ -40,7 +33,6 @@
             </p>
         </section>
 
-        <!-- Emergency Notice -->
         <div class="report-warning">
             <strong>Important:</strong>
             If you are in immediate danger, contact
@@ -48,7 +40,6 @@
             This website is not an emergency response service.
         </div>
 
-        <!-- Reporting Form -->
         <section class="report-form-container">
 
             <h2>Incident Information</h2>
@@ -61,8 +52,7 @@
 
                 <div class="form-group">
                     <label for="category">Incident Category *</label>
-
-                    <select id="category" name="category" required>
+                    <select id="category" required>
                         <option value="">Select a category</option>
                         <option value="Harassment">Harassment</option>
                         <option value="Assault">Assault</option>
@@ -75,50 +65,30 @@
 
                 <div class="form-group">
                     <label for="incidentDate">Date of Incident</label>
-
-                    <input
-                        type="date"
-                        id="incidentDate"
-                        name="incidentDate">
+                    <input type="date" id="incidentDate">
                 </div>
 
                 <div class="form-row">
 
                     <div class="form-group">
                         <label for="state">State *</label>
-
-                        <input
-                            type="text"
-                            id="state"
-                            name="state"
-                            placeholder="Enter state"
-                            required>
+                        <input type="text" id="state"
+                               placeholder="Enter state" required>
                     </div>
 
                     <div class="form-group">
                         <label for="city">City / District *</label>
-
-                        <input
-                            type="text"
-                            id="city"
-                            name="city"
-                            placeholder="Enter city or district"
-                            required>
+                        <input type="text" id="city"
+                               placeholder="Enter city or district" required>
                     </div>
 
                 </div>
 
                 <div class="form-group">
-                    <label for="description">
-                        Describe the Incident *
-                    </label>
-
-                    <textarea
-                        id="description"
-                        name="description"
-                        rows="6"
-                        placeholder="Describe what happened..."
-                        required></textarea>
+                    <label for="description">Describe the Incident *</label>
+                    <textarea id="description" rows="6"
+                              placeholder="Describe what happened..."
+                              required></textarea>
                 </div>
 
                 <hr>
@@ -132,42 +102,32 @@
 
                 <div class="form-group">
                     <label for="reporterName">Name (Optional)</label>
-
-                    <input
-                        type="text"
-                        id="reporterName"
-                        name="reporterName"
-                        placeholder="Enter your name">
+                    <input type="text" id="reporterName"
+                           placeholder="Enter your name">
                 </div>
 
                 <div class="form-group">
                     <label for="contact">Email or Phone (Optional)</label>
-
-                    <input
-                        type="text"
-                        id="contact"
-                        name="contact"
-                        placeholder="Enter contact information">
+                    <input type="text" id="contact"
+                           placeholder="Enter contact information">
                 </div>
 
                 <div class="anonymous-option">
-                    <input
-                        type="checkbox"
-                        id="anonymous"
-                        name="anonymous">
-
+                    <input type="checkbox" id="anonymous">
                     <label for="anonymous">
                         I want to submit this report anonymously.
                     </label>
                 </div>
 
                 <p class="privacy-note">
-                    Please note: this is currently a frontend preview.
-                    Your information will not be submitted or stored.
+                    Your report will be submitted to the HerAnalytics
+                    demonstration system for review.
                 </p>
 
-                <button type="button" class="primary-button" disabled>
-                    Submit Report (Coming Soon)
+                <p id="formMessage" role="status"></p>
+
+                <button type="submit" class="primary-button" id="submitButton">
+                    Submit Report
                 </button>
 
             </form>
@@ -184,5 +144,70 @@
         </p>
     </footer>
 
+    <script>
+        const form = document.getElementById("incidentForm");
+        const message = document.getElementById("formMessage");
+        const submitButton = document.getElementById("submitButton");
+
+        form.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const anonymous = document.getElementById("anonymous").checked;
+
+            const report = {
+                category: document.getElementById("category").value,
+                incidentDate: document.getElementById("incidentDate").value || null,
+                state: document.getElementById("state").value,
+                city: document.getElementById("city").value,
+                description: document.getElementById("description").value,
+                reporterName: anonymous ? null :
+                    document.getElementById("reporterName").value,
+                reporterContact: anonymous ? null :
+                    document.getElementById("contact").value,
+                anonymous: anonymous
+            };
+
+            submitButton.disabled = true;
+            submitButton.textContent = "Submitting...";
+            message.textContent = "";
+
+            try {
+
+                const response = await fetch("/api/reports", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(report)
+                });
+
+                if (!response.ok) {
+                    throw new Error("Report submission failed. Please try again.");
+                }
+
+                message.textContent =
+                    "Your report has been submitted successfully!";
+                message.style.color = "green";
+
+                form.reset();
+
+            } catch (error) {
+
+                message.textContent =
+                    error.message || "Unable to connect to the server.";
+                message.style.color = "red";
+
+            } finally {
+
+                submitButton.disabled = false;
+                submitButton.textContent = "Submit Report";
+
+            }
+
+        });
+    </script>
+
 </body>
 </html>
+```

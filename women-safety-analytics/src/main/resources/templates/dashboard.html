@@ -7,8 +7,7 @@
 
     <title>Dashboard | HerAnalytics</title>
 
-  <link rel="stylesheet" th:href="@{/css/style.css}">
-
+    <link rel="stylesheet" th:href="@{/css/style.css}">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 
@@ -17,15 +16,14 @@
 <header class="navbar">
     <div class="logo">HerAnalytics</div>
 
-
-<nav>
-    <a th:href="@{/}">Home</a>
-    <a href="#statistics">Statistics</a>
-    <a href="#charts">Analytics</a>
-    <a th:href="@{/reports}">Reports</a>
-    <a th:href="@{/submit-report}">Report an Incident</a>
-    <a th:href="@{/admin}">Admin</a>
-</nav>
+    <nav>
+        <a th:href="@{/}">Home</a>
+        <a href="#statistics">Statistics</a>
+        <a href="#charts">Analytics</a>
+        <a th:href="@{/reports}">Reports</a>
+        <a th:href="@{/submit-report}">Report an Incident</a>
+        <a th:href="@{/admin}">Admin</a>
+    </nav>
 </header>
 
 <main class="dashboard">
@@ -36,11 +34,6 @@
             <h1>Women's Safety Dashboard</h1>
             <p>Explore reported statistics and crime trends.</p>
         </div>
-    </div>
-
-    <div class="demo-notice">
-        Demo dashboard: displayed figures are illustrative,
-        not official statistics.
     </div>
 
     <section class="filter-section">
@@ -80,13 +73,13 @@
         <div class="stat-card">
             <p>Reported Cases</p>
             <h2 id="totalCases">12,450</h2>
-            <span>Illustrative demo value</span>
+            <span>Reported cases across selected records</span>
         </div>
 
         <div class="stat-card">
             <p>States Covered</p>
             <h2>3</h2>
-            <span>Demo dataset</span>
+            <span>States included in the dataset</span>
         </div>
 
         <div class="stat-card">
@@ -115,14 +108,16 @@
         <h2>Reports and Analysis</h2>
         <p>
             Explore regional and year-wise statistical reports.
-            Report downloads will be connected after backend integration.
+            Access detailed insights and submit safety concerns.
         </p>
+
         <a th:href="@{/reports}" class="primary-button">
             Explore Reports
         </a>
+
         <a th:href="@{/submit-report}" class="primary-button">
-       Report a Safety Concern
-   </a>
+            Report a Safety Concern
+        </a>
     </section>
 
 </main>
